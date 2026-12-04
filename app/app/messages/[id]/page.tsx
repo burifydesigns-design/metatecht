@@ -1,3 +1,5 @@
+import { getUserTimezone } from "@/lib/data/preferences";
+import { formatDateTime } from "@/lib/utils/format";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { SectionHeading } from "@/components/shared/page";
@@ -7,6 +9,7 @@ import { sendMessageAction } from "@/lib/actions/messages";
 
 export default async function ConversationPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const timezone = await getUserTimezone();
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const { data: membership } = await supabase.from("conversation_participants").select("conversation_id").eq("conversation_id", id).eq("user_id", user?.id ?? "").maybeSingle();
@@ -19,7 +22,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
       <div className="mt-8 space-y-3 border border-border bg-card p-4">
         {(messages ?? []).map((m: any) => (
           <div key={m.id} className={`max-w-2xl border p-3 text-sm ${m.sender_id === user?.id ? "ml-auto bg-muted/40" : "bg-background"}`}>
-            <p className="text-xs text-muted-foreground">{m.profiles?.full_name || m.sender_id.slice(0,8)} · {new Date(m.created_at).toLocaleString()}</p>
+            <p className="text-xs text-muted-foreground">{m.profiles?.full_name || m.sender_id.slice(0,8)} · {formatDateTime(m.created_at, timezone)}</p>
             <p className="mt-1 whitespace-pre-wrap">{m.body}</p>
           </div>
         ))}

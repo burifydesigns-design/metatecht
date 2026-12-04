@@ -1,3 +1,5 @@
+import { getUserTimezone } from "@/lib/data/preferences";
+import { formatDateTime } from "@/lib/utils/format";
 import { createClient } from "@/lib/supabase/server";
 import { Card, CardContent } from "@/components/ui/card";
 import { SectionHeading, EmptyState } from "@/components/shared/page";
@@ -7,6 +9,7 @@ export default async function DashboardPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const userId = user?.id;
+  const timezone = await getUserTimezone();
   const [projects, tasks, notifications, opportunities] = await Promise.all([
     userId ? supabase.from("projects").select("id,title,status,stage,updated_at").or(`owner_id.eq.${userId}`).order("updated_at", { ascending: false }).limit(5) : Promise.resolve({ data: [] }),
     userId ? supabase.from("tasks").select("id,title,status,due_date,project_id").eq("assignee_id", userId).order("due_date", { ascending: true }).limit(5) : Promise.resolve({ data: [] }),
@@ -44,7 +47,7 @@ export default async function DashboardPage() {
           <div className="flex items-center justify-between"><h3 className="font-serif text-2xl">Notifications</h3><Link href="/app/notifications" className="text-sm underline">View all</Link></div>
           <div className="mt-4 space-y-3">
             {(notifications.data ?? []).length ? (notifications.data ?? []).map((n: any) => (
-              <div key={n.id} className="border border-border p-3"><p className="font-medium">{n.title}</p><p className="text-xs text-muted-foreground">{new Date(n.created_at).toLocaleString()}</p></div>
+              <div key={n.id} className="border border-border p-3"><p className="font-medium">{n.title}</p><p className="text-xs text-muted-foreground">{formatDateTime(n.created_at, timezone)}</p></div>
             )) : <p className="text-sm text-muted-foreground">No notifications yet.</p>}
           </div>
         </CardContent></Card>

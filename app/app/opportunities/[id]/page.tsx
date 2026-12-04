@@ -1,3 +1,4 @@
+import { getUserTimezone } from "@/lib/data/preferences";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { SectionHeading } from "@/components/shared/page";
@@ -7,6 +8,7 @@ import { Textarea } from "@/components/ui/form-primitives";
 import { applyToOpportunityAction } from "@/lib/actions/opportunities";
 
 export default async function AppOpportunityDetail({ params }: { params: Promise<{ id: string }> }) {
+  const timezone = await getUserTimezone();
   const { id } = await params;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -23,7 +25,7 @@ export default async function AppOpportunityDetail({ params }: { params: Promise
       <div className="grid gap-6 md:grid-cols-3">
         <div className="md:col-span-2 border border-border bg-card p-6 text-sm leading-7 text-muted-foreground whitespace-pre-wrap">{opp.description || "No description."}</div>
         <div className="border border-border bg-card p-6 text-sm space-y-3">
-          <p><span className="text-muted-foreground">Deadline:</span> {formatDate(opp.deadline)}</p>
+          <p><span className="text-muted-foreground">Deadline:</span> {formatDate(opp.deadline, timezone)}</p>
           {!isOwner ? (
             <form action={apply} className="space-y-3">
               <Textarea name="cover_letter" placeholder="Cover letter / message" />

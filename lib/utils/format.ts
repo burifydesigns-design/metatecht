@@ -1,8 +1,23 @@
-export function formatDate(value: string | Date | null | undefined) {
+export function formatDate(value: string | Date | null | undefined, timeZone = "UTC") {
+  if (!value) return "-";
+  const dateOnly = typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+  const d = typeof value === "string" ? new Date(dateOnly ? `${value}T12:00:00.000Z` : value) : value;
+  if (Number.isNaN(d.getTime())) return "-";
+  return new Intl.DateTimeFormat("en", {
+    dateStyle: "medium",
+    timeZone: dateOnly ? "UTC" : timeZone,
+  }).format(d);
+}
+
+export function formatDateTime(value: string | Date | null | undefined, timeZone = "UTC") {
   if (!value) return "-";
   const d = typeof value === "string" ? new Date(value) : value;
   if (Number.isNaN(d.getTime())) return "-";
-  return new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(d);
+  return new Intl.DateTimeFormat("en", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone,
+  }).format(d);
 }
 
 export function formatCurrency(amount: number | string | null | undefined, currency = "USD") {

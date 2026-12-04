@@ -1,8 +1,11 @@
+import { getUserTimezone } from "@/lib/data/preferences";
+import { formatDateTime } from "@/lib/utils/format";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { SectionHeading, EmptyState } from "@/components/shared/page";
 
 export default async function MessagesPage() {
+  const timezone = await getUserTimezone();
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const { data: parts } = await supabase.from("conversation_participants").select("conversation_id, conversations(id,last_message_at)").eq("user_id", user?.id ?? "");
@@ -15,7 +18,7 @@ export default async function MessagesPage() {
         {(convs ?? []).map((c: any) => (
           <Link key={c.id} href={`/app/messages/${c.id}`} className="block border border-border bg-card p-5 hover:bg-muted/20">
             <p className="font-medium">Conversation {c.id.slice(0, 8)}</p>
-            <p className="text-sm text-muted-foreground">Last activity: {c.last_message_at ? new Date(c.last_message_at).toLocaleString() : new Date(c.created_at).toLocaleString()}</p>
+            <p className="text-sm text-muted-foreground">Last activity: {c.last_message_at ? formatDateTime(c.last_message_at, timezone) : formatDateTime(c.created_at, timezone)}</p>
           </Link>
         ))}
         {!convs?.length ? <EmptyState title="No conversations" description="Start a conversation from a professional profile or network connection." /> : null}
