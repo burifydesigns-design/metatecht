@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isValidTimeZone, localDateTimeToUtc } from "@/lib/utils/timezone";
+import timezones from "@/lib/data/timezones.json";
 
 describe("global IANA time zones", () => {
   it("accepts valid worldwide IANA identifiers and rejects invalid ones", () => {
@@ -8,6 +9,9 @@ describe("global IANA time zones", () => {
     expect(isValidTimeZone("America/New_York")).toBe(true);
     expect(isValidTimeZone("Asia/Tokyo")).toBe(true);
     expect(isValidTimeZone("Mars/Olympus_Mons")).toBe(false);
+    expect(timezones.length).toBeGreaterThan(400);
+    expect(timezones).toContain("Pacific/Apia");
+    expect(timezones).toContain("America/St_Johns");
   });
 
   it("converts local wall-clock times to UTC using the selected zone", () => {

@@ -3,22 +3,12 @@
 import { useMemo, useState } from "react";
 import { saveTimezoneAction } from "@/lib/actions/preferences";
 import { Button } from "@/components/ui/button";
+import timezones from "@/lib/data/timezones.json";
 
 type Props = { initialTimezone: string };
 
 function getSupportedTimeZones(): string[] {
-  const intl = Intl as typeof Intl & {
-    supportedValuesOf?: (key: "timeZone") => string[];
-  };
-  const zones = intl.supportedValuesOf?.("timeZone") ?? [
-    "Africa/Abidjan", "Africa/Cairo", "Africa/Johannesburg", "Africa/Lagos",
-    "Africa/Nairobi", "America/Anchorage", "America/Chicago", "America/Denver",
-    "America/Los_Angeles", "America/New_York", "America/Sao_Paulo",
-    "Asia/Dubai", "Asia/Hong_Kong", "Asia/Kolkata", "Asia/Singapore",
-    "Asia/Tokyo", "Australia/Perth", "Australia/Sydney", "Europe/Berlin",
-    "Europe/London", "Europe/Paris", "Pacific/Auckland", "Pacific/Honolulu",
-  ];
-  return Array.from(new Set(["UTC", ...zones])).sort((a, b) => a.localeCompare(b));
+  return timezones;
 }
 
 function formatZoneLabel(zone: string) {
