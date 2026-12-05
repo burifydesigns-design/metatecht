@@ -43,7 +43,7 @@ export default async function AdminCommunicationsPage() {
                 ...(item.audience?.professional_categories ?? []),
               ].join(" · ") || "No audience filters"}</p>
               <p>Email: {item.send_email ? item.email_status : "Not requested (in-app only)"}</p>
-              {item.status === "scheduled" ? <p>Scheduled for {item.scheduled_at ? new Date(item.scheduled_at).toLocaleString() : "—"} · Automatic in-app publishing runs every five minutes</p> : null}
+              {item.status === "scheduled" ? <p>Earliest publish time {item.scheduled_at ? new Date(item.scheduled_at).toLocaleString() : "—"} · The daily scheduler publishes due announcements around 07:05 UTC</p> : null}
               {item.status === "published" ? <p>In-app deliveries: {(item.deliveredCount ?? 0).toLocaleString()} · Published {item.published_at ? new Date(item.published_at).toLocaleString() : "—"}</p> : null}
             </div>
             {item.status === "draft" ? (
