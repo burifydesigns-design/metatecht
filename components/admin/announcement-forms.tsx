@@ -77,7 +77,7 @@ export function ScheduleAnnouncementForm({announcementId}:{announcementId:string
   const [localDate,setLocalDate]=useState("");
   return (
     <form action={scheduleAnnouncementAction} onSubmit={(event)=>{
-      if(!localDate || !window.confirm("Schedule this in-app announcement? It will publish automatically at the selected time.")){event.preventDefault();return;}
+      if(!localDate || !window.confirm("Schedule this in-app announcement? It will publish on the next daily scheduler run after the selected time.")){event.preventDefault();return;}
       const parsed=new Date(localDate);
       if(Number.isNaN(parsed.getTime())){event.preventDefault();return;}
       const target=event.currentTarget.elements.namedItem("scheduledAt");
@@ -85,7 +85,7 @@ export function ScheduleAnnouncementForm({announcementId}:{announcementId:string
     }} className="grid gap-2 border-t border-border pt-3">
       <input type="hidden" name="announcementId" value={announcementId}/>
       <input type="hidden" name="scheduledAt"/>
-      <label className="grid gap-1 text-xs">Publish at (your local time)
+      <label className="grid gap-1 text-xs">Earliest publish time (your local time)
         <input type="datetime-local" value={localDate} onChange={(event)=>setLocalDate(event.target.value)} required className="h-9 border border-input bg-background px-2"/>
       </label>
       <label className="grid gap-1 text-xs">Scheduling reason
