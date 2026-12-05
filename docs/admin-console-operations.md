@@ -58,7 +58,7 @@ The daily Vercel Cron job runs at 07:00 UTC through `/api/cron/verification-expi
 
 ### Scheduled announcements
 
-The Vercel Cron job calls `/api/cron/announcements` every five minutes. It publishes due, approved in-app announcements in batches of up to 20 and writes a system audit event for each published announcement. Scheduling and publishing never sends email.
+The Vercel Cron job calls `/api/cron/announcements` daily at approximately 07:05 UTC. On the Hobby plan, Vercel may invoke it at any point within that UTC hour. It publishes due, approved in-app announcements in batches of up to 20 and writes a system audit event for each published announcement. A scheduled time is the earliest eligible publication time; an item may wait until the next daily run. Scheduling and publishing never sends email.
 
 Required environment variable for both jobs:
 - `CRON_SECRET`: a randomly generated secret of at least 32 characters, configured in the Vercel environment. Vercel Cron requests must include the matching Bearer authorization header.
