@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { SectionHeading } from "@/components/shared/page";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/form-primitives";
 

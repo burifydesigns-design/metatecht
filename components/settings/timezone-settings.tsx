@@ -23,7 +23,7 @@ function formatZoneLabel(zone: string) {
 }
 
 export function TimezoneSettings({ initialTimezone }: Props) {
-  const zones = useMemo(getSupportedTimeZones, []);
+  const zones = useMemo(() => getSupportedTimeZones(), []);
   const [timezone, setTimezone] = useState(initialTimezone || "UTC");
   const [detected, setDetected] = useState("");
   const [error, setError] = useState("");

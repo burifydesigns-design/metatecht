@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/verification-expiry",
+      "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/cron/announcements",
+      "schedule": "*/5 * * * *"
+    }
+  ]
+}
