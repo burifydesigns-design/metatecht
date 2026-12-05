@@ -1,5 +1,6 @@
 import { SectionHeading } from "@/components/shared/page";
 import { TimezoneSettings } from "@/components/settings/timezone-settings";
+import { getPublicPlatformSettings } from "@/lib/admin/platform-settings";
 import { createClient } from "@/lib/supabase/server";
 
 type Props = {
@@ -7,7 +8,10 @@ type Props = {
 };
 
 export default async function SettingsPage({ searchParams }: Props) {
-  const supabase = await createClient();
+  const [supabase, platformSettings] = await Promise.all([
+    createClient(),
+    getPublicPlatformSettings(),
+  ]);
   const [{ data: { user } }, params] = await Promise.all([
     supabase.auth.getUser(),
     searchParams,
@@ -37,7 +41,7 @@ export default async function SettingsPage({ searchParams }: Props) {
         {params.error === "timezone-save-failed" ? (
           <p role="alert" className="mt-4 text-sm text-destructive">We could not save your preference. Please try again.</p>
         ) : null}
-        <TimezoneSettings initialTimezone={profile?.timezone ?? "UTC"} />
+        <TimezoneSettings initialTimezone={profile?.timezone ?? platformSettings.defaultTimezone} />
       </section>
       <div className="mt-8 space-y-2 border border-border bg-card p-6 text-sm text-muted-foreground">
         <p>Authentication: Supabase Auth (email/password). Configure Google OAuth in Supabase dashboard to enable social sign-in.</p>
