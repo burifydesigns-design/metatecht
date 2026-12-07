@@ -35,7 +35,7 @@ export default async function DashboardPage() {
           <div className="mt-4 space-y-3">
             {(projects.data ?? []).length ? (projects.data ?? []).map((p: any) => (
               <Link key={p.id} href={`/app/projects/${p.id}`} className="block border border-border p-3 hover:bg-muted/40">
-                <p className="font-medium">{p.title}</p><p className="text-xs text-muted-foreground">{p.stage} · {p.status}</p>
+                <p className="font-medium">{p.title}</p><p className="text-xs text-muted-foreground">{p.stage} Â· {p.status}</p>
               </Link>
             )) : <EmptyState title="No projects yet" description="Create a project to start managing work." actionHref="/app/projects/new" actionLabel="New project" />}
           </div>
