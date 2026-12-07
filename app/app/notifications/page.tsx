@@ -10,7 +10,7 @@ export default async function NotificationsPage() {
     <div>
       <SectionHeading eyebrow="Notifications" title="Notifications" description="Updates from projects, network, opportunities, and documents." />
       <div className="mt-8 space-y-3">
-        {(notifications ?? []).map((n: any) => (
+        {(notifications ?? []).map((n) => (
           <div key={n.id} className={`border border-border p-4 ${n.read_at ? "bg-card" : "bg-muted/30"}`}>
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{n.type}</p>
             <p className="mt-1 font-medium">{n.title}</p>
