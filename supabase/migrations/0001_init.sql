@@ -94,8 +94,17 @@ for each row execute function public.set_updated_at();
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profiles (id, full_name, contact_email)
-  values (new.id, coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name'), new.email)
+  insert into public.profiles (id, account_type, full_name, contact_email)
+  values (
+    new.id,
+    case
+      when new.raw_user_meta_data->>'account_type' in ('individual','organization','client','student','supplier','contractor','other')
+      then (new.raw_user_meta_data->>'account_type')::public.account_type
+      else null
+    end,
+    coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name'),
+    new.email
+  )
   on conflict (id) do nothing;
   insert into public.user_platform_roles (user_id, role)
   values (new.id, 'user')

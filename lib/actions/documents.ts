@@ -30,6 +30,8 @@ export async function uploadProjectDocumentAction(projectId: string, formData: F
 
 export async function getDocumentDownloadUrlAction(filePath: string) {
   const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { error: "Unauthorized" };
   const { data, error } = await supabase.storage.from("project-documents").createSignedUrl(filePath, 60);
   if (error) return { error: error.message };
   return { url: data.signedUrl };

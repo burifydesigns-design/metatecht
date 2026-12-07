@@ -13,9 +13,17 @@ export async function sendConnectionRequestAction(addresseeId: string) {
   return { success: "Connection request sent." };
 }
 
-export async function respondConnectionAction(connectionId: string, status: "accepted"|"declined") {
+export async function respondConnectionAction(connectionId: string, status: "accepted" | "declined") {
+  if (status !== "accepted" && status !== "declined") return { error: "Invalid connection response" };
   const supabase = await createClient();
-  const { error } = await supabase.from("connections").update({ status, responded_at: new Date().toISOString() }).eq("id", connectionId);
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { error: "Unauthorized" };
+  const { error } = await supabase
+    .from("connections")
+    .update({ status, responded_at: new Date().toISOString() })
+    .eq("id", connectionId)
+    .eq("addressee_id", user.id)
+    .eq("status", "pending");
   if (error) return { error: error.message };
   revalidatePath("/app/network");
   return { success: `Connection ${status}.` };

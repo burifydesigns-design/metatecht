@@ -23,7 +23,8 @@ export async function createOrganizationAction(_: ActionState, formData: FormDat
     contact_email: user.email,
   }).select("id").single();
   if (error) return { error: error.message };
-  await supabase.from("organization_members").upsert({ organization_id: data.id, user_id: user.id, role: "owner" });
+  const { error: membershipError } = await supabase.from("organization_members").upsert({ organization_id: data.id, user_id: user.id, role: "owner" });
+  if (membershipError) return { error: "Organization was created, but owner membership could not be established. Please contact support." };
   revalidatePath("/app/companies");
   redirect(`/app/companies/${data.id}`);
 }

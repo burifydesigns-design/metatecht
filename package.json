@@ -29,8 +29,7 @@
     "@radix-ui/react-tooltip": "^1.4.1",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.4.0",
-    "@supabase/server": "^1.10.0",
-    "@supabase/ssr": "^0.8.0",
+    "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "@tanstack/react-table": "^9.3.1",
     "class-variance-authority": "^0.7.1",
@@ -63,9 +62,11 @@
     "eslint": "^9.35.0",
     "eslint-config-next": "^15.5.2",
     "jsdom": "^26.1.0",
-    "prisma": "^8.0.0-rc.39",
     "tailwindcss": "^4.1.13",
     "typescript": "^5.9.2",
-    "vitest": "^3.2.4"
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "postcss": "^8.5.34"
   }
 }

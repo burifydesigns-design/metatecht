@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { loginSchema, registerSchema, profileSchema } from "@/lib/validations/auth";
+import { safeInternalPath } from "@/lib/utils/redirect";
 
 export type ActionState = { error?: string; success?: string };
 
@@ -16,8 +17,8 @@ export async function loginAction(_: ActionState, formData: FormData): Promise<A
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) return { error: error.message };
-  const next = (formData.get("next") as string) || "/app";
-  redirect(next.startsWith("/") ? next : "/app");
+  const next = formData.get("next");
+  redirect(safeInternalPath(typeof next === "string" ? next : null, "/app"));
 }
 
 export async function registerAction(_: ActionState, formData: FormData): Promise<ActionState> {
@@ -29,12 +30,16 @@ export async function registerAction(_: ActionState, formData: FormData): Promis
   });
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
   const supabase = await createClient();
-  const origin = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const configuredOrigin = process.env.NEXT_PUBLIC_APP_URL;
+  const deploymentOrigin = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined;
+  const origin = configuredOrigin || deploymentOrigin || (process.env.NODE_ENV === "production" ? null : "http://localhost:3000");
+  if (!origin) return { error: "Authentication callback URL is not configured." };
+  const emailRedirectTo = new URL("/auth/callback", origin).toString();
   const { error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
-      emailRedirectTo: `${origin}/auth/callback`,
+      emailRedirectTo,
       data: { full_name: parsed.data.fullName, account_type: parsed.data.accountType },
     },
   });
@@ -66,7 +71,6 @@ export async function updateProfileAction(_: ActionState, formData: FormData): P
     bio: parsed.data.bio || null,
     availability: parsed.data.availability || null,
     website: parsed.data.website || null,
-    updated_at: new Date().toISOString(),
   };
   const { error } = await supabase.from("profiles").update(payload).eq("id", user.id);
   if (error) return { error: error.message };
