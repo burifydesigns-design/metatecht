@@ -17,9 +17,9 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
     <div>
       <SectionHeading eyebrow="Messaging" title="Conversation" description="Direct messages are visible only to conversation participants." />
       <div className="mt-8 space-y-3 border border-border bg-card p-4">
-        {(messages ?? []).map((m: any) => (
+        {(messages ?? []).map((m) => (
           <div key={m.id} className={`max-w-2xl border p-3 text-sm ${m.sender_id === user?.id ? "ml-auto bg-muted/40" : "bg-background"}`}>
-            <p className="text-xs text-muted-foreground">{m.profiles?.full_name || m.sender_id.slice(0,8)} · {new Date(m.created_at).toLocaleString()}</p>
+            <p className="text-xs text-muted-foreground">{m.profiles?.[0]?.full_name || m.sender_id.slice(0,8)} · {new Date(m.created_at).toLocaleString()}</p>
             <p className="mt-1 whitespace-pre-wrap">{m.body}</p>
           </div>
         ))}

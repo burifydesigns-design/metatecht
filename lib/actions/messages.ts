@@ -22,8 +22,8 @@ export async function startConversationAction(otherUserId: string) {
   if (!user) return { error: "Unauthorized" };
   const { data: mine } = await supabase.from("conversation_participants").select("conversation_id").eq("user_id", user.id);
   const { data: theirs } = await supabase.from("conversation_participants").select("conversation_id").eq("user_id", otherUserId);
-  const mineIds = new Set((mine ?? []).map((m: any) => m.conversation_id));
-  const existing = (theirs ?? []).find((t: any) => mineIds.has(t.conversation_id));
+  const mineIds = new Set((mine ?? []).map((m) => m.conversation_id));
+  const existing = (theirs ?? []).find((t) => mineIds.has(t.conversation_id));
   if (existing) return { conversationId: existing.conversation_id };
   const { data: conv, error } = await supabase.from("conversations").insert({ created_by: user.id, is_direct: true }).select("id").single();
   if (error) return { error: error.message };

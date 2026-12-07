@@ -10,10 +10,10 @@ export default async function ApplicationsPage() {
     <div>
       <SectionHeading eyebrow="Opportunities" title="Applications" description="Track your submitted opportunity applications." />
       <div className="mt-8 space-y-3">
-        {(apps ?? []).map((a: any) => (
+        {(apps ?? []).map((a) => (
           <div key={a.id} className="border border-border bg-card p-5">
-            <p className="font-serif text-xl">{a.opportunities?.title || "Opportunity"}</p>
-            <p className="text-sm text-muted-foreground">{a.opportunities?.type} · {a.status} · {formatDate(a.created_at)}</p>
+            <p className="font-serif text-xl">{a.opportunities?.[0]?.title || "Opportunity"}</p>
+            <p className="text-sm text-muted-foreground">{a.opportunities?.[0]?.type} · {a.status} · {formatDate(a.created_at)}</p>
           </div>
         ))}
         {!apps?.length ? <EmptyState title="No applications" description="Applications you submit will appear here." /> : null}

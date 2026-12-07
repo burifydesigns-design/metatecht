@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Building2, Compass, FolderKanban, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { PageContainer, SectionHeading } from "@/components/shared/page";
+import { PageContainer, SectionHeading, VantaHero } from "@/components/shared/page";
 
 const stats = [
   { label: "Disciplines", value: "12+" },
@@ -13,14 +13,14 @@ const stats = [
 export default function HomePage() {
   return (
     <>
-      <section className="border-b border-border bg-[linear-gradient(180deg,#f7f5f1_0%,#ece7df_100%)]">
+      <VantaHero className="border-b border-white/15">
         <PageContainer className="grid gap-12 py-20 lg:grid-cols-[1.1fr_.9fr] lg:py-28">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">International built-environment platform</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#c7d7ce]">International built-environment platform</p>
             <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
               Where the built world connects, collaborates, and delivers.
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-[#d6e0da]">
               Metatecht brings architects, engineers, contractors, developers, suppliers, and clients into one professional ecosystem for discovery, project delivery, and industry collaboration.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -29,9 +29,9 @@ export default function HomePage() {
             </div>
             <div className="mt-12 grid gap-6 sm:grid-cols-3">
               {stats.map((s) => (
-                <div key={s.label} className="border-t border-border pt-4">
+                <div key={s.label} className="border-t border-white/25 pt-4">
                   <p className="font-serif text-3xl">{s.value}</p>
-                  <p className="text-sm text-muted-foreground">{s.label}</p>
+                  <p className="text-sm text-[#d6e0da]">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -47,7 +47,7 @@ export default function HomePage() {
             </div>
           </div>
         </PageContainer>
-      </section>
+      </VantaHero>
 
       <section>
         <PageContainer className="py-20">

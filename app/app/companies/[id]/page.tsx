@@ -20,8 +20,8 @@ export default async function CompanyDetail({ params }: { params: Promise<{ id: 
       <div>
         <h2 className="font-serif text-2xl">Team</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
-          {(members ?? []).map((m: any) => (
-            <div key={m.user_id} className="border border-border bg-card p-4 text-sm"><p className="font-medium">{m.profiles?.full_name || m.user_id}</p><p className="text-muted-foreground">{m.profiles?.professional_title || m.role}</p></div>
+          {(members ?? []).map((m) => (
+            <div key={m.user_id} className="border border-border bg-card p-4 text-sm"><p className="font-medium">{m.profiles?.[0]?.full_name || m.user_id}</p><p className="text-muted-foreground">{m.profiles?.[0]?.professional_title || m.role}</p></div>
           ))}
         </div>
       </div>

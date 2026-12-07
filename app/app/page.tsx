@@ -15,9 +15,9 @@ export default async function DashboardPage() {
   ]);
 
   const cards = [
-    { label: "Active projects", value: (projects.data ?? []).filter((p: any) => p.status === "active" || p.status === "draft").length },
+    { label: "Active projects", value: (projects.data ?? []).filter((p) => p.status === "active" || p.status === "draft").length },
     { label: "Assigned tasks", value: (tasks.data ?? []).length },
-    { label: "Unread notifications", value: (notifications.data ?? []).filter((n: any) => !n.read_at).length },
+    { label: "Unread notifications", value: (notifications.data ?? []).filter((n) => !n.read_at).length },
     { label: "Open opportunities", value: (opportunities.data ?? []).length },
   ];
 
@@ -33,9 +33,9 @@ export default async function DashboardPage() {
         <Card><CardContent className="p-6">
           <div className="flex items-center justify-between"><h3 className="font-serif text-2xl">Recent projects</h3><Link href="/app/projects" className="text-sm underline">View all</Link></div>
           <div className="mt-4 space-y-3">
-            {(projects.data ?? []).length ? (projects.data ?? []).map((p: any) => (
+            {(projects.data ?? []).length ? (projects.data ?? []).map((p) => (
               <Link key={p.id} href={`/app/projects/${p.id}`} className="block border border-border p-3 hover:bg-muted/40">
-                <p className="font-medium">{p.title}</p><p className="text-xs text-muted-foreground">{p.stage} · {p.status}</p>
+                <p className="font-medium">{p.title}</p><p className="text-xs text-muted-foreground">{p.stage} Â· {p.status}</p>
               </Link>
             )) : <EmptyState title="No projects yet" description="Create a project to start managing work." actionHref="/app/projects/new" actionLabel="New project" />}
           </div>
@@ -43,7 +43,7 @@ export default async function DashboardPage() {
         <Card><CardContent className="p-6">
           <div className="flex items-center justify-between"><h3 className="font-serif text-2xl">Notifications</h3><Link href="/app/notifications" className="text-sm underline">View all</Link></div>
           <div className="mt-4 space-y-3">
-            {(notifications.data ?? []).length ? (notifications.data ?? []).map((n: any) => (
+            {(notifications.data ?? []).length ? (notifications.data ?? []).map((n) => (
               <div key={n.id} className="border border-border p-3"><p className="font-medium">{n.title}</p><p className="text-xs text-muted-foreground">{new Date(n.created_at).toLocaleString()}</p></div>
             )) : <p className="text-sm text-muted-foreground">No notifications yet.</p>}
           </div>

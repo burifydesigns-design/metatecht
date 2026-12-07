@@ -24,7 +24,7 @@ export default async function CalendarPage() {
         <div className="md:col-span-2"><Button type="submit">Add event</Button></div>
       </form>
       <div className="space-y-3">
-        {(events ?? []).map((e: any) => (
+        {(events ?? []).map((e) => (
           <div key={e.id} className="border border-border bg-card p-4">
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{e.event_type}</p>
             <p className="font-medium">{e.title}</p>

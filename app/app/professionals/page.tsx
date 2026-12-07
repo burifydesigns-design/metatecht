@@ -11,7 +11,7 @@ export default async function AppProfessionalsPage() {
     <div>
       <SectionHeading eyebrow="Network" title="Professionals" description="Discover and connect with built-environment professionals." />
       <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {(people ?? []).map((p: any) => (
+        {(people ?? []).map((p) => (
           <div key={p.id} className="border border-border bg-card p-6">
             <p className="font-serif text-2xl">{p.full_name || "Unnamed profile"}</p>
             <p className="text-sm text-muted-foreground">{p.professional_title || p.discipline || "Professional"}</p>

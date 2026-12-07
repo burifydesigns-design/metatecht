@@ -1,8 +1,15 @@
-﻿export default function Home() {
+import HomePage from "@/app/(public)/page";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+
+export default function Home() {
   return (
-    <main>
-      <h1>Metatecht</h1>
-      <p>The connected ecosystem for the built environment.</p>
-    </main>
+    <div className="min-h-screen bg-background">
+      <SiteHeader />
+      <main>
+        <HomePage />
+      </main>
+      <SiteFooter />
+    </div>
   );
 }
