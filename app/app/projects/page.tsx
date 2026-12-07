@@ -15,7 +15,7 @@ export default async function ProjectsPage() {
         <Button asChild><Link href="/app/projects/new">New project</Link></Button>
       </div>
       <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {list.length ? list.map((p: any) => (
+        {list.length ? list.map((p) => (
           <Link key={p.id} href={`/app/projects/${p.id}`}>
             <Card className="h-full hover:bg-muted/20"><CardContent className="p-6">
               <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{p.stage} · {p.status}</p>
