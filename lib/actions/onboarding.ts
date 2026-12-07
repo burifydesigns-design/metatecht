@@ -20,9 +20,9 @@ export async function completeOnboardingAction(formData: FormData) {
     website: String(formData.get("website") || ""),
     onboarding_completed: true,
     onboarding_step: 2,
-    updated_at: new Date().toISOString(),
   };
-  await supabase.from("profiles").update(payload).eq("id", user.id);
+  const { error: profileError } = await supabase.from("profiles").update(payload).eq("id", user.id);
+  if (profileError) redirect("/app/onboarding?error=profile-save");
 
   if (["organization", "supplier", "contractor"].includes(accountType)) {
     const companyName = String(formData.get("company_name") || "").trim();
@@ -39,11 +39,11 @@ export async function completeOnboardingAction(formData: FormData) {
         description: String(formData.get("company_description") || ""),
         contact_email: user.email,
       }).select("id").maybeSingle();
-      if (org?.id) {
-        await supabase.from("organization_members").upsert({
-          organization_id: org.id, user_id: user.id, role: "owner"
-        });
-      }
+      if (!org?.id) redirect("/app/onboarding?error=organization-create");
+      const { error: membershipError } = await supabase.from("organization_members").upsert({
+        organization_id: org.id, user_id: user.id, role: "owner"
+      });
+      if (membershipError) redirect("/app/onboarding?error=organization-membership");
     }
   }
   revalidatePath("/app");

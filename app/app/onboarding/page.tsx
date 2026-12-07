@@ -6,15 +6,24 @@ import { Input } from "@/components/ui/input";
 import { Label, Textarea } from "@/components/ui/form-primitives";
 import { SectionHeading } from "@/components/shared/page";
 
-export default async function OnboardingPage() {
+export default async function OnboardingPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const { error } = await searchParams;
+  const errorMessage = error === "profile-save"
+    ? "Your profile could not be saved. Please review your details and try again."
+    : error === "organization-create"
+      ? "Your organization could not be created. Please try again."
+      : error === "organization-membership"
+        ? "Your organization was created, but owner access could not be established. Please contact support."
+        : null;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
-  const { data: profile } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
+  const { data: profile } = await supabase.from("profiles").select("account_type,full_name,professional_title,discipline,country,city,bio,availability,website,onboarding_completed,onboarding_step").eq("id", user.id).maybeSingle();
 
   return (
     <div>
       <SectionHeading eyebrow="Onboarding" title="Set up your Metatecht profile." description="Tell us how you participate in the built environment. You can complete optional details later." />
+      {errorMessage ? <p role="alert" className="mt-4 border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">{errorMessage}</p> : null}
       <form action={completeOnboardingAction} className="mt-8 grid gap-6 border border-border bg-card p-6">
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-2"><Label htmlFor="account_type">Account type</Label>

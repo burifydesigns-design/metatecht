@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/shared/page";
 export default async function ProfilePage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const { data: profile } = await supabase.from("profiles").select("*").eq("id", user?.id ?? "").maybeSingle();
+  const { data: profile } = await supabase.from("profiles").select("id,account_type,full_name,display_name,professional_title,discipline,country,city,bio,avatar_url,cover_url,availability,website,onboarding_completed,onboarding_step,timezone,created_at,updated_at").eq("id", user?.id ?? "").maybeSingle();
   async function action(formData: FormData) {
     "use server";
     await updateProfileAction({}, formData);

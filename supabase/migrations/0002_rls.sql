@@ -105,10 +105,16 @@ using (owner_id = auth.uid() or public.is_platform_admin(auth.uid()));
 -- Organization members
 drop policy if exists organization_members_select on public.organization_members;
 create policy organization_members_select on public.organization_members for select
-using (public.is_org_member(organization_id, auth.uid()) or public.is_platform_admin(auth.uid()) or true);
+using (public.is_org_member(organization_id, auth.uid()) or public.is_platform_admin(auth.uid()) or user_id = auth.uid());
 drop policy if exists organization_members_insert on public.organization_members;
 create policy organization_members_insert on public.organization_members for insert
-with check (public.has_org_role(organization_id, auth.uid(), array['owner','administrator']::org_role[]) or public.is_platform_admin(auth.uid()));
+with check (
+  public.has_org_role(organization_id, auth.uid(), array['owner','administrator']::org_role[])
+  or public.is_platform_admin(auth.uid())
+  or (user_id = auth.uid() and role = 'owner' and exists (
+    select 1 from public.organizations o where o.id = organization_id and o.owner_id = auth.uid()
+  ))
+);
 drop policy if exists organization_members_update on public.organization_members;
 create policy organization_members_update on public.organization_members for update
 using (public.has_org_role(organization_id, auth.uid(), array['owner','administrator']::org_role[]) or public.is_platform_admin(auth.uid()))
@@ -194,9 +200,18 @@ create policy connections_select on public.connections for select using (request
 drop policy if exists connections_insert on public.connections;
 create policy connections_insert on public.connections for insert with check (requester_id = auth.uid());
 drop policy if exists connections_update on public.connections;
-create policy connections_update on public.connections for update using (requester_id = auth.uid() or addressee_id = auth.uid() or public.is_platform_admin(auth.uid()));
+create policy connections_update on public.connections for update
+using (requester_id = auth.uid() or addressee_id = auth.uid() or public.is_platform_admin(auth.uid()))
+with check (
+  (requester_id = auth.uid() and status = 'withdrawn')
+  or (addressee_id = auth.uid() and status in ('accepted','declined'))
+  or public.is_platform_admin(auth.uid())
+);
 drop policy if exists connections_delete on public.connections;
 create policy connections_delete on public.connections for delete using (requester_id = auth.uid() or addressee_id = auth.uid() or public.is_platform_admin(auth.uid()));
+revoke update on table public.connections from authenticated;
+revoke update (id, requester_id, addressee_id, created_at, updated_at) on table public.connections from authenticated;
+grant update (status, responded_at) on table public.connections to authenticated;
 
 drop policy if exists follows_select on public.follows;
 create policy follows_select on public.follows for select using (true);
