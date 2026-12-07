@@ -9,10 +9,10 @@ export default async function DocumentsPage() {
     <div>
       <SectionHeading eyebrow="Documents" title="Documents" description="Project documents across workspaces you can access." />
       <div className="mt-8 space-y-3">
-        {(docs ?? []).map((d: any) => (
+        {(docs ?? []).map((d) => (
           <div key={d.id} className="border border-border bg-card p-4">
             <p className="font-medium">{d.title}</p>
-            <p className="text-sm text-muted-foreground">{d.projects?.title || "Project"} · {d.category || "Uncategorized"} · {d.status} · {formatDate(d.created_at)}</p>
+            <p className="text-sm text-muted-foreground">{d.projects?.[0]?.title || "Project"} · {d.category || "Uncategorized"} · {d.status} · {formatDate(d.created_at)}</p>
           </div>
         ))}
         {!docs?.length ? <EmptyState title="No documents" description="Documents uploaded to projects will appear here." /> : null}
