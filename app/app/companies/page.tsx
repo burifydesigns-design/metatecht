@@ -13,7 +13,7 @@ export default async function AppCompaniesPage() {
         <Button asChild><Link href="/app/companies/new">New organization</Link></Button>
       </div>
       <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {(orgs ?? []).map((o: any) => (
+        {(orgs ?? []).map((o) => (
           <Link key={o.id} href={`/app/companies/${o.id}`} className="border border-border bg-card p-6 hover:bg-muted/20">
             <p className="font-serif text-2xl">{o.name}</p>
             <p className="text-sm text-muted-foreground">{o.category || "Organization"}</p>
